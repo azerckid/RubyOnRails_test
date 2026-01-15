@@ -1,0 +1,22 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Room: <%= @room.name %></h1>
+
+<%= turbo_stream_from @room %>
+
+<div id="messages" style="height: 400px; overflow-y: auto; border: 1px solid var(--border); border-radius: 0.5rem; padding: 1rem; background: #fff; margin-bottom: 1rem;">
+  <%= render @room.messages %>
+</div>
+
+<%= form_with model: [ @room, Message.new ], id: "new_message", data: { turbo_frame: "messages" } do |form| %>
+  <div style="display: flex; gap: 0.5rem;">
+    <%= form.text_field :content, placeholder: "메시지를 입력하세요...", autocomplete: "off", style: "flex: 1;" %>
+    <%= form.submit "전송", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<div style="margin-top: 2rem;">
+  <%= link_to "Edit this room", edit_room_path(@room), class: "btn btn-outline" %> |
+  <%= link_to "Back to rooms", rooms_path, class: "btn btn-outline" %>
+</div>
+

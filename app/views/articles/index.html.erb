@@ -1,0 +1,19 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Articles" %>
+
+<div class="flex justify-between items-center mb-8">
+  <h1 class="text-3xl font-bold text-gray-900">Articles</h1>
+  <%= link_to "New article", new_article_path, class: "bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition font-semibold shadow-sm" %>
+</div>
+
+<div id="articles" class="grid gap-6">
+  <% @articles.each do |article| %>
+    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition">
+      <%= render article %>
+      <div class="mt-4">
+        <%= link_to "Show this article", article, class: "text-indigo-600 hover:text-indigo-800 font-medium" %>
+      </div>
+    </div>
+  <% end %>
+</div>
